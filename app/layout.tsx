@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Cormorant_Garamond } from "next/font/google";
+import { Archivo, Cormorant_Garamond, Oswald } from "next/font/google";
 import "./globals.css";
 
 // Self-hosted, subsetted fonts with display:swap — no render-blocking
@@ -13,9 +13,16 @@ const archivo = Archivo({
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  style: ["italic"],
-  weight: ["500", "600"],
+  style: ["normal", "italic"],
+  weight: ["400", "500", "600"],
   variable: "--font-cormorant",
+  display: "swap",
+});
+
+const oswald = Oswald({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-oswald",
   display: "swap",
 });
 
@@ -29,7 +36,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${cormorant.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${cormorant.variable} ${oswald.variable}`}>
       <body>{children}</body>
     </html>
   );
